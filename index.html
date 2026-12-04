@@ -1,188 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zabihullah Zabih | Data Scientist & AI Specialist</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    /* Global Styles */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Roboto', sans-serif; background: #f9f9f9; color: #333; line-height: 1.6; }
-    a { text-decoration: none; color: inherit; }
-
-    /* Header */
-    header {
-      background: #1a1a1a;
-      color: #fff;
-      padding: 2rem 1rem;
-      text-align: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    header p { font-size: 1.2rem; margin-bottom: 1rem; }
-    nav a {
-      color: #fff;
-      margin: 0 15px;
-      font-weight: bold;
-      transition: color 0.3s;
-    }
-    nav a:hover { color: #00bfff; }
-
-    /* Container */
-    .container { max-width: 1000px; margin: auto; padding: 2rem 1rem; }
-
-    /* Sections */
-    section { margin-bottom: 3rem; }
-    h2 {
-      color: #1a1a1a;
-      border-bottom: 3px solid #00bfff;
-      display: inline-block;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    /* Skills */
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill-badge {
-      background: #00bfff;
-      color: #fff;
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-weight: 500;
-      transition: transform 0.3s;
-    }
-    .skill-badge:hover { transform: scale(1.1); }
-
-    /* Experience */
-    .experience h3 { margin-top: 1rem; color: #00bfff; }
-    .experience p { margin-bottom: 1rem; }
-
-    /* Projects Grid */
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
-    .project-card {
-      background: #fff;
-      padding: 1rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .project-card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
-    .project-card h3 { color: #1a1a1a; margin-bottom: 0.5rem; }
-    .project-card p { font-size: 0.95rem; }
-
-    /* Contact */
-    .contact a { color: #00bfff; font-weight: bold; }
-
-    /* Footer */
-    footer {
-      background: #1a1a1a;
-      color: #fff;
-      text-align: center;
-      padding: 1.5rem 1rem;
-      margin-top: 2rem;
-    }
-    footer a { color: #00bfff; }
-
-    /* Responsive */
-    @media(max-width:600px){
-      header h1 { font-size: 2rem; }
-      nav a { margin: 0 8px; font-size: 0.95rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zabihullah Zabih</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Zabihullah Zabih, Data Scientist and Machine Learning Engineer in Toronto. LLM, RAG, NLP and analytics engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a striking personal site that still reads like a serious data scientist's CV
+   IDEA a night-time data network: nodes and links drifting behind the name, data flowing through a pipeline
+   PICTURE full-screen animated constellation canvas in the hero; glowing pipeline band; illustrated project cards
+   COLOUR near-black #07090d ground, light ink, electric yellow #ffd60a lead, cyan #3ad6ff support
+   TYPE Hanken Grotesk 800 display + Hanken Grotesk text
+   LAYOUT hero fills the first screen (name, typed role, buttons, 4 results), then bands; phone stacks in that order */
+:root{color-scheme:dark;--bg:#07090d;--sf:#0f131a;--sf2:#141a23;--line:#1f2733;--ink:#eef1f5;--mute:#9aa4b2;--y:#ffd60a;--c:#3ad6ff;--yink:#07090d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+::selection{background:var(--y);color:var(--yink)}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(7,9,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav b{font-weight:800;letter-spacing:-.01em}
+nav b i{font-style:normal;color:var(--y)}
+nav ul{display:flex;gap:clamp(12px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+nav a:hover{color:var(--y)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-weight:800;font-size:clamp(48px,8.4vw,112px)}
+h1 .hi{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:0;color:var(--mute);margin-bottom:10px}
+h2{font-weight:800;font-size:clamp(34px,4.4vw,56px);margin-bottom:12px}
+.sub{color:var(--mute);margin:0 0 40px;max-width:60ch}
+h3{font-weight:700;font-size:21px;letter-spacing:-.01em}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(110px + env(safe-area-inset-top,0px));overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 40%,rgba(7,9,13,.15),rgba(7,9,13,.85) 75%);pointer-events:none}
+.hero .wrap{z-index:2;width:100%}
+.role{font-size:clamp(22px,2.8vw,34px);font-weight:600;margin:18px 0 0;min-height:1.3em}
+.role .typed{color:var(--y)}
+.role .cur{display:inline-block;width:3px;height:1em;background:var(--y);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{color:#c4ccd6;max-width:58ch;margin:18px 0 0;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1.5px solid var(--line);background:rgba(15,19,26,.7);text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;border-radius:999px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 0 0 4px rgba(58,214,255,.12)}
+.btn:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.btn.pri{background:var(--y);color:var(--yink);border-color:var(--y)}
+.btn.pri:hover{box-shadow:0 8px 30px rgba(255,214,10,.35)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.meta{font-size:15px;color:var(--mute);margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
+.facts div{background:rgba(15,19,26,.75);border:1px solid var(--line);border-radius:16px;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.facts b{display:block;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;color:var(--y)}
+.facts span{display:block;font-size:14px;color:var(--mute);margin-top:8px;line-height:1.4}
+.alt{background:var(--sf)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.about p{margin:0 0 14px;color:#c4ccd6}
+.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.focus div{background:var(--sf2);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .25s,border-color .25s}
+.focus div:hover{transform:translateY(-4px);border-color:var(--y)}
+.focus svg{width:40px;height:40px;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.focus h3{font-size:18px;margin-bottom:6px}
+.focus span{display:block;font-size:15px;color:var(--mute)}
+.pipe{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,44px)}
+.track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.track::before{content:"";position:absolute;left:8%;right:8%;top:38px;height:2px;background:linear-gradient(90deg,var(--c),var(--y))}
+.tok{position:absolute;top:31px;left:8%;width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:0 0 18px 4px rgba(255,214,10,.6);z-index:2;animation:run 6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes run{0%{left:8%}85%,100%{left:calc(92% - 16px)}}
+.st{position:relative;text-align:center}
+.st .ic{width:76px;height:76px;margin:0 auto;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;display:grid;place-items:center;position:relative;z-index:3}
+.st:last-child .ic{background:var(--y);border-color:var(--y);box-shadow:0 0 30px rgba(255,214,10,.4)}
+.st svg{width:36px;height:36px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st:last-child .ic svg{stroke:var(--yink)}
+.st h4{margin:12px 0 2px;font-size:16px;font-weight:700}
+.st small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.exp{position:relative;padding-left:34px}
+.exp::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--y),var(--c) 60%,var(--line))}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;margin-bottom:18px;background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .25s}
+.job:hover{border-color:#334054}
+.job::before{content:"";position:absolute;left:-32px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--y)}
+.when{font-size:15px;color:var(--mute);white-space:nowrap}
+.when b{display:block;color:var(--ink);font-size:19px;font-weight:700;white-space:normal;margin-bottom:4px}
+.job ul{margin:10px 0 0;padding-left:20px;color:#c4ccd6}
+.job li{margin:6px 0}
+.job li::marker{color:var(--c)}
+.job li strong{font-weight:800;color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--sf2);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(58,214,255,.25)}
+.card .tag{font-size:13px;color:var(--c);font-weight:600}
+.card p{margin:0;font-size:16px;color:#c4ccd6}
+.thumb{display:block;width:calc(100% + 48px);margin:-24px -24px 8px;height:auto;aspect-ratio:320/140;background:radial-gradient(circle at 70% 30%,rgba(58,214,255,.16),transparent 60%),#0b0f15;border-bottom:1px solid var(--line);fill:none;stroke:#cfd6df;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thumb .pa{fill:#141a23}
+.thumb .ac{fill:var(--y);stroke:var(--y)}
+.thumb .dash{stroke-dasharray:6 6;stroke:var(--c)}
+.thumb .thin{stroke-width:1;stroke-dasharray:3 4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;background:rgba(58,214,255,.08);border:1px solid rgba(58,214,255,.25);color:#bfeeff;padding:3px 10px;border-radius:999px}
+.card a.go{font-weight:700;font-size:15px;text-decoration:none;color:var(--y)}
+.card a.go::after{content:" →"}
+.card a.go:hover{text-decoration:underline;text-underline-offset:3px}
+.more{margin:26px 0 0;font-size:15px}
+.more a{color:var(--c)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.skills h3{font-size:17px;margin-bottom:10px}
+.skills p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills p span{font-size:14px;background:var(--sf2);border:1px solid var(--line);padding:4px 11px;border-radius:999px;color:#d7dde5}
+.edu{list-style:none;margin:0;padding:0}
+.edu li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.edu li:last-child{border-bottom:1px solid var(--line)}
+.edu .y{font-weight:800;font-variant-numeric:tabular-nums;color:var(--y)}
+.edu span{display:block;font-size:15px;color:var(--mute)}
+.contact{background:radial-gradient(ellipse at 80% 0%,rgba(255,214,10,.14),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(58,214,255,.12),transparent 55%),var(--sf)}
+.contact .two{align-items:end}
+.contact p{margin:0;max-width:52ch;color:#c4ccd6}
+.contact dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 22px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.contact dt{color:var(--mute)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.contact dd a{color:var(--c)}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.tok,.role .cur{animation:none}.tok{left:calc(92% - 16px)}.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.two,.about{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.track{grid-template-columns:minmax(0,1fr);gap:14px}
+.track::before{left:37px;right:auto;top:38px;bottom:38px;width:2px;height:auto;background:linear-gradient(var(--c),var(--y))}
+.tok{display:none}
+.st{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;text-align:left}
+.st .ic{margin:0}
+.st h4{margin:0 0 2px}
+.job{grid-template-columns:minmax(0,1fr);gap:4px;padding:20px}
+.exp{padding-left:26px}
+.exp::before{left:4px}
+.job::before{left:-28px}
+.grid,.skills{grid-template-columns:minmax(0,1fr)}
+nav ul{font-size:14px;gap:14px}
+}
+@media(max-width:520px){.focus{grid-template-columns:minmax(0,1fr)}.facts div{padding:16px}nav ul li:first-child{display:none}}
+</style>
 </head>
 <body>
 
-  <header>
-    <h1>Zabihullah Zabih</h1>
-    <p>Data Scientist & AI Specialist</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<nav><div class="wrap"><b><a href="#top" style="text-decoration:none;color:inherit">Zabih<i>.</i></a></b><ul><li><a href="#about">About</a></li><li><a href="#work">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
-  <div class="container">
-    <!-- About Section -->
-    <section id="about">
-      <h2>About Me</h2>
-      <p>Results-driven AI/ML professional with 5+ years delivering machine learning, analytics, and business intelligence solutions. Skilled in designing, deploying, and optimizing Generative AI, RAG pipelines, and advanced analytics to solve complex business problems. Recognized for turning technical insights into strategic impact.</p>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-      <h2>Core Skills</h2>
-      <div class="skills">
-        <span class="skill-badge">Python</span>
-        <span class="skill-badge">SQL</span>
-        <span class="skill-badge">Pandas</span>
-        <span class="skill-badge">PySpark</span>
-        <span class="skill-badge">DBT</span>
-        <span class="skill-badge">Tableau</span>
-        <span class="skill-badge">Power BI</span>
-        <span class="skill-badge">scikit-learn</span>
-        <span class="skill-badge">XGBoost</span>
-        <span class="skill-badge">PyTorch</span>
-        <span class="skill-badge">TensorFlow</span>
-        <span class="skill-badge">LLMs (GPT-4, LLAMA-2)</span>
-        <span class="skill-badge">RAG</span>
-        <span class="skill-badge">FAISS</span>
-        <span class="skill-badge">Pinecone</span>
-        <span class="skill-badge">Azure</span>
-        <span class="skill-badge">AWS</span>
-        <span class="skill-badge">Snowflake</span>
-        <span class="skill-badge">Git</span>
-        <span class="skill-badge">Docker</span>
+<header class="band hero" id="top"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
+  <h1><span class="hi">Hi, I'm</span>Zabihullah Zabih</h1>
+  <p class="role"><span class="typed" id="typed">Data Scientist</span><span class="cur" aria-hidden="true"></span></p>
+  <p class="lede">I build LLM-powered analytics, NLP and retrieval-augmented generation (RAG) systems that make enterprise workflows measurably faster, with Python, SQL, Spark, Azure and AWS.</p>
+  <div class="cta">
+        <a class="btn pri" href="Zabihullah_Zabih_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg>Download resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/zabih-ai/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/ZabihBuda" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
-    </section>
+  <p class="meta">Toronto, Canada · Open to relocation in the U.S. · Canadian citizen, eligible for TN work authorization</p>
+  <div class="facts" aria-label="Selected results">
+      <div><b>40%</b><span>faster financial document review with LLM workflows</span></div>
+      <div><b>35%</b><span>better retrieval accuracy from RAG pipelines</span></div>
+      <div><b>30%</b><span>faster enterprise reporting at Deloitte</span></div>
+      <div><b>50–80%</b><span>less ETL preparation effort at Forma AI</span></div>
+    </div>
+</div></header>
 
-    <!-- Experience Section -->
-    <section id="experience">
-      <h2>Professional Experience</h2>
-      <div class="experience">
-        <h3>Freelance AI Developer – Outlier AI</h3>
-        <p>Built Generative AI tools for financial document analysis, cutting review time by 40%. Designed RAG pipelines boosting retrieval accuracy by 35%. Deployed scalable AI solutions on Azure.</p>
-
-        <h3>Artificial Intelligence Consultant – Deloitte</h3>
-        <p>Led RAG pipeline deployment for document Q&A, enhancing reporting speed by 30%. Created automated insight systems reducing manual analysis by 25%.</p>
-
-        <h3>Customer Solutions Engineer – Forma AI</h3>
-        <p>Streamlined ETL workflows, cutting data prep time by 50%. Automated reporting processes, saving 20+ hours monthly.</p>
-
-        <h3>Data Analyst – Sykes</h3>
-        <p>Analyzed 100K+ customer interactions to identify retention trends, improving CX strategies by 15%. Built Tableau dashboards enabling executive decision-making.</p>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <div class="project-card">
-          <h3><a href="https://github.com/ZabihBuda" target="_blank">GitHub Portfolio</a></h3>
-          <p>Explore my open-source and professional projects, including Generative AI applications, RAG pipelines, and data analytics tools.</p>
-        </div>
-        <!-- Add more project cards below if needed -->
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:zabihullah.buda@gmail.com">zabihullah.buda@gmail.com</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/zabih-buda-3b9b6076/" target="_blank">linkedin.com/in/zabih-buda</a></p>
-      <p>GitHub: <a href="https://github.com/ZabihBuda" target="_blank">github.com/ZabihBuda</a></p>
-    </section>
+<section class="band alt" id="about"><div class="wrap about">
+  <div>
+    <h2 class="rv">About</h2>
+    <p>I'm a data scientist and machine learning engineer based in Toronto, with about ten years of work across analytics, data engineering and applied AI.</p>
+    <p>I started as a data analyst with New York University and the International Rescue Committee, moved into analytics engineering at Forma AI, consulted as a data scientist at Deloitte, and now build LLM and RAG systems for enterprise document work.</p>
+    <p>I hold a Master of Management in Artificial Intelligence from the Schulich School of Business.</p>
   </div>
+  <div class="focus">
+    <div class="rv"><svg viewBox="0 0 40 40"><path d="M7 9h26v17H17l-8 6v-6H7z"/><path d="M13 15h14M13 20h9"/></svg><h3>LLM and RAG engineering</h3><span>Document intelligence, retrieval pipelines and LLM apps deployed on Azure.</span></div>
+    <div class="rv"><svg viewBox="0 0 40 40"><circle cx="10" cy="12" r="3"/><circle cx="10" cy="28" r="3"/><circle cx="30" cy="20" r="3"/><circle cx="20" cy="8" r="3"/><circle cx="20" cy="32" r="3"/><path d="M13 12l14 7M13 28l14-7M20 11v18"/></svg><h3>Machine learning and NLP</h3><span>Predictive modeling, text classification, feature engineering and model evaluation.</span></div>
+    <div class="rv"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="10" rx="12" ry="4"/><path d="M8 10v20c0 2.2 5.4 4 12 4s12-1.8 12-4V10M8 20c0 2.2 5.4 4 12 4s12-1.8 12-4"/></svg><h3>Data and analytics engineering</h3><span>ETL pipelines in Python, SQL, PySpark and AWS, with automated data quality checks.</span></div>
+    <div class="rv"><svg viewBox="0 0 40 40"><path d="M6 34h28"/><rect x="9" y="20" width="5" height="14"/><rect x="18" y="12" width="5" height="22"/><rect x="27" y="6" width="5" height="28"/></svg><h3>Dashboards and reporting</h3><span>Tableau and Power BI dashboards and KPI reporting for executives.</span></div>
+  </div>
+</div></section>
 
-  <footer>
-    <p>&copy; 2025 Zabihullah Zabih. All Rights Reserved.</p>
-  </footer>
+<section class="band" id="build"><div class="wrap">
+  <h2 class="rv">What I build</h2>
+  <p class="sub rv">Retrieval-augmented pipelines that turn large piles of unstructured documents into grounded, checkable answers.</p>
+  <div class="pipe rv" aria-label="What I build: a retrieval-augmented generation pipeline">
+    <div class="track">
+      <span class="tok" aria-hidden="true"></span>
+      <div class="st"><div class="ic"><svg viewBox="0 0 40 40"><path d="M11 5h13l7 7v23H11z"/><path d="M24 5v7h7M15 19h12M15 24h12M15 29h8"/></svg></div><div><h4>Documents</h4><small>PDFs, reports, records</small></div></div>
+      <div class="st"><div class="ic"><svg viewBox="0 0 40 40"><rect x="6" y="7" width="12" height="8"/><rect x="22" y="7" width="12" height="8"/><rect x="6" y="19" width="12" height="8"/><rect x="22" y="19" width="12" height="8"/><path d="M8 33h24"/></svg></div><div><h4>Chunk and embed</h4><small>Python, PySpark</small></div></div>
+      <div class="st"><div class="ic"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="10" rx="12" ry="4"/><path d="M8 10v20c0 2.2 5.4 4 12 4s12-1.8 12-4V10M8 20c0 2.2 5.4 4 12 4s12-1.8 12-4"/></svg></div><div><h4>Vector database</h4><small>Azure, AWS</small></div></div>
+      <div class="st"><div class="ic"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="9"/><path d="M24 24l9 9"/></svg></div><div><h4>Retrieve</h4><small>the passages that matter</small></div></div>
+      <div class="st"><div class="ic"><svg viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22" rx="3"/><path d="M15 4v5M25 4v5M15 31v5M25 31v5M4 15h5M4 25h5M31 15h5M31 25h5M15 20h10"/></svg></div><div><h4>LLM</h4><small>Azure OpenAI, Claude</small></div></div>
+      <div class="st"><div class="ic"><svg viewBox="0 0 40 40"><path d="M7 9h26v17H17l-8 6v-6H7z"/><path d="M14 17l4 4 8-8"/></svg></div><div><h4>Grounded answer</h4><small>with cited sources</small></div></div>
+    </div>
+  </div>
+</div></section>
 
+<section class="band alt" id="work"><div class="wrap">
+  <h2 class="rv">Experience</h2>
+  <p class="sub rv">About ten years in data, from analyst to building production LLM systems.</p>
+  <div class="exp">
+    <div class="job rv"><div class="when"><b>Outlier AI</b>May 2024 – Present</div><div><h3>Freelance AI Developer · Remote</h3><ul>
+      <li>Reduced financial document review time by <strong>40%</strong> with LLM-powered document analysis workflows for enterprise-scale data.</li>
+      <li>Improved retrieval accuracy by <strong>35%</strong> by building RAG pipelines across large unstructured document sets.</li>
+      <li>Designed and deployed scalable LLM applications on Azure, automating ingestion, inference, monitoring and document intelligence in production.</li></ul></div></div>
+    <div class="job rv"><div class="when"><b>Deloitte</b>Sept 2023 – Apr 2024</div><div><h3>Data Scientist (Consultant) · Toronto</h3><ul>
+      <li>Increased reporting speed by <strong>30%</strong> with LLM-driven and retrieval-augmented analytics pipelines for enterprise knowledge discovery.</li>
+      <li>Reduced manual analysis effort by <strong>25%</strong> through API-based LLM automation and Python workflows supporting executive decisions.</li>
+      <li>Delivered insights and recommendations that informed enterprise product, operational and business strategy.</li></ul></div></div>
+    <div class="job rv"><div class="when"><b>Forma AI</b>Apr 2022 – May 2023</div><div><h3>Analytics Engineer · Toronto</h3><ul>
+      <li>Reduced data preparation effort by <strong>50–80%</strong> by optimizing ETL workflows with Python, SQL, PySpark and AWS.</li>
+      <li>Improved compensation analytics accuracy by <strong>25%</strong> through standardized dashboards and pipelines.</li>
+      <li>Saved <strong>20+ hours</strong> a month by automating pipeline runs, validation and data quality checks.</li></ul></div></div>
+    <div class="job rv"><div class="when"><b>Sykes</b>Feb 2021 – Apr 2022</div><div><h3>Data Analyst · Toronto</h3><ul>
+      <li>Analyzed <strong>100K+</strong> customer interaction records in SQL to find retention drivers, contributing to a 15% improvement in customer experience strategies.</li>
+      <li>Cut manual reporting effort by <strong>90%</strong> by automating SQL analytics, reporting pipelines and Tableau dashboards.</li>
+      <li>Delivered customer behavior insights supporting campaign optimization and a 10% increase in engagement.</li></ul></div></div>
+    <div class="job rv"><div class="when"><b>International Rescue Committee</b>Mar 2018 – June 2019</div><div><h3>Data Analyst · Afghanistan</h3><ul>
+      <li>Reduced reporting preparation time by <strong>90%</strong> with automated Python and SQL data workflows.</li>
+      <li>Improved data reliability by <strong>30%</strong> through structured cleaning, validation and transformation, supporting 5+ cross-functional programs.</li></ul></div></div>
+    <div class="job rv"><div class="when"><b>New York University</b>Aug 2014 – Feb 2018</div><div><h3>Data Analyst · Afghanistan</h3><ul>
+      <li>Managed large operational and academic datasets, ran trend analysis for program evaluation, and built dashboards and reports for operational and academic teams.</li></ul></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2 class="rv">Selected projects</h2>
+  <p class="sub rv">Things I have built and shared on GitHub.</p>
+  <div class="grid">
+    <article class="card rv"><svg class="thumb" viewBox="0 0 320 140" aria-hidden="true"><rect x="40" y="30" width="60" height="78" class="pa"/><rect x="52" y="22" width="60" height="78" class="pa"/><path d="M64 44h36M64 54h36M64 64h24"/><path d="M150 34h130v62h-84l-22 18V96h-24z" class="pa"/><rect x="172" y="70" width="12" height="16" class="ac"/><rect x="192" y="58" width="12" height="28" class="ac"/><rect x="212" y="48" width="12" height="38" class="ac"/><rect x="232" y="62" width="12" height="24" class="ac"/></svg><span class="tag">Agentic AI</span><h3>Chat with your files</h3><p>Upload spreadsheets, documents, images or audio and ask questions in plain language. Claude runs real Python on the tables instead of guessing numbers, and document answers cite the exact passage.</p><div class="chips"><span>Python</span><span>Streamlit</span><span>Claude API</span><span>pandas</span><span>Whisper</span></div><a class="go" href="https://github.com/ZabihBuda/Multi-Functional_Agentic_AI_Project" target="_blank" rel="noopener">View code</a></article>
+    <article class="card rv"><svg class="thumb" viewBox="0 0 320 140" aria-hidden="true"><rect x="66" y="30" width="34" height="56" rx="17" class="ac"/><path d="M54 70c0 18 13 30 29 30s29-12 29-30M83 100v16M68 116h30"/><path d="M128 54c6 6 6 18 0 24M140 46c10 10 10 30 0 40M152 38c14 14 14 42 0 56"/><path d="M180 40h110v52h-70l-20 16V92h-20z" class="pa"/><path d="M198 58h74M198 72h50"/></svg><span class="tag">Voice AI</span><h3>Voice chat agent</h3><p>A customer-facing voice agent: speak a question, get the answer as text and speech. Answers are grounded in the business's own knowledge file, and it says so when it doesn't know.</p><div class="chips"><span>Azure Speech</span><span>Azure OpenAI</span><span>FastAPI</span><span>pytest</span></div><a class="go" href="https://github.com/ZabihBuda/voice-chat-agent" target="_blank" rel="noopener">View code</a></article>
+    <article class="card rv"><svg class="thumb" viewBox="0 0 320 140" aria-hidden="true"><path d="M40 26h110v38H70l-16 12V64H40z" class="pa"/><path d="M54 40h80M54 50h56"/><path d="M170 52h110v38h-94l-16 12z" class="ac"/><path d="M196 60l18 18M214 60l-18 18M230 66h36"/><path d="M60 92h110v30H74l-14 10z" class="pa"/><path d="M74 104h80"/></svg><span class="tag">NLP</span><h3>Toxic comment classification</h3><p>A model that sorts social media comments into categories so organizations can filter abusive and toxic content and keep conversations healthy.</p><div class="chips"><span>NLP</span><span>Text classification</span><span>Python</span></div><a class="go" href="https://github.com/ZabihBuda/text_toxicity" target="_blank" rel="noopener">View code</a></article>
+    <article class="card rv"><svg class="thumb" viewBox="0 0 320 140" aria-hidden="true"><path d="M30 116h260M30 116V20"/><path d="M30 100l30-14 28 8 30-26 28 10 30-22 24 6"/><path d="M200 62l30-20 26 6 30-26" class="dash"/><circle cx="200" cy="62" r="5" class="ac"/><path d="M200 20v96" class="thin"/></svg><span class="tag">Forecasting</span><h3>Sales prediction for Top4Sport</h3><p>Daily, weekly and monthly sales forecasts for a sports retailer selling in fifteen European countries, from 23 months of order and item history.</p><div class="chips"><span>Time series</span><span>Machine learning</span><span>pandas</span></div><a class="go" href="https://github.com/ZabihBuda/Sales-Prediction-for-Top4Sport" target="_blank" rel="noopener">View code</a></article>
+    <article class="card rv"><svg class="thumb" viewBox="0 0 320 140" aria-hidden="true"><rect x="30" y="20" width="76" height="34" class="pa"/><rect x="122" y="20" width="76" height="34" class="ac"/><rect x="214" y="20" width="76" height="34" class="pa"/><path d="M42 38h40M134 38h40M226 38h40"/><path d="M30 124h260"/><rect x="40" y="96" width="22" height="28" class="pa"/><rect x="72" y="80" width="22" height="44" class="pa"/><rect x="104" y="70" width="22" height="54" class="pa"/><rect x="136" y="86" width="22" height="38" class="pa"/><path d="M190 110l26-22 24 12 40-34"/></svg><span class="tag">Business intelligence</span><h3>Business performance dashboard</h3><p>A Tableau dashboard of sales, profit and customers from 2018 to 2021, broken down by region and product sub-category for stakeholder decisions.</p><div class="chips"><span>Tableau</span><span>KPI reporting</span></div><a class="go" href="https://public.tableau.com/app/profile/zabihullah.zabih8653/viz/DataVisualizationFinallProject/BusinessOverview?publish=yes" target="_blank" rel="noopener">Open dashboard</a></article>
+    <article class="card rv"><svg class="thumb" viewBox="0 0 320 140" aria-hidden="true"><path d="M40 96c60-10 140-40 200-74" class="dash"/><path d="M220 30l34-10-12 32-6-14z" class="ac"/><circle cx="96" cy="70" r="34" class="pa"/><path d="M96 48v22l16 10"/><path d="M160 116h130M160 116V72"/><rect x="172" y="96" width="14" height="20" class="pa"/><rect x="194" y="86" width="14" height="30" class="pa"/><rect x="216" y="100" width="14" height="16" class="pa"/><rect x="238" y="78" width="14" height="38" class="ac"/></svg><span class="tag">Classification</span><h3>Flight delay prediction</h3><p>Predicting arrival delays for U.S. commercial flights from 2018–2019 flight, fuel and passenger tables stored in PostgreSQL.</p><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Machine learning</span><span>EDA</span></div><a class="go" href="https://github.com/ZabihBuda/Flight-Delays-Prediction" target="_blank" rel="noopener">View code</a></article>
+  </div>
+  <p class="more"><a href="https://github.com/ZabihBuda?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub</a></p>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap two">
+  <div>
+    <h2 class="rv">Skills</h2>
+    <div class="skills">
+      <div><h3>Machine learning and AI</h3><p><span>Machine learning</span><span>NLP</span><span>LLMs</span><span>RAG</span><span>predictive modeling</span><span>feature engineering</span><span>model evaluation</span><span>AI automation</span></p></div>
+      <div><h3>Programming and data engineering</h3><p><span>Python</span><span>SQL</span><span>PySpark</span><span>pandas</span><span>Databricks</span><span>ETL pipelines</span><span>data modeling</span></p></div>
+      <div><h3>Cloud and platforms</h3><p><span>Azure</span><span>AWS</span><span>vector databases</span><span>API-based LLM integration</span><span>cloud deployment</span></p></div>
+      <div><h3>Visualization and analytics</h3><p><span>Tableau</span><span>Power BI</span><span>KPI reporting</span><span>executive dashboards</span><span>business analytics</span></p></div>
+      <div><h3>Tools</h3><p><span>Git</span><span>Jupyter</span><span>REST APIs</span><span>data pipelines</span><span>workflow automation</span></p></div>
+    </div>
+  </div>
+  <div>
+    <h2 class="rv">Education</h2>
+    <ul class="edu rv">
+      <li><span class="y">2024</span><div>Master of Management in Artificial Intelligence<span>Schulich School of Business</span></div></li>
+      <li><span class="y">2021</span><div>Diploma in Data Science<span>Lighthouse Labs</span></div></li>
+      <li><span class="y">2010</span><div>M.Ed., Education Policy and Leadership<span>University at Albany</span></div></li>
+      <li><span class="y">2010</span><div>BBA, Business Administration and Management<span>American University of Afghanistan</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap two">
+  <div>
+    <h2>Let's talk</h2>
+    <p>I'm looking for data science and machine learning roles in Canada or the U.S. The fastest way to reach me is email or LinkedIn.</p>
+    <div class="cta">
+      <a class="btn pri" href="mailto:Zabihullah.buda@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/zabih-ai/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Zabihullah_Zabih_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+  </div>
+  <dl>
+    <dt>Email</dt><dd>Zabihullah.buda@gmail.com</dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/zabih-ai/" target="_blank" rel="noopener">linkedin.com/in/zabih-ai</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/ZabihBuda" target="_blank" rel="noopener">github.com/ZabihBuda</a></dd>
+    <dt>Based in</dt><dd>Toronto, Canada</dd>
+  </dl>
+</div></section>
+
+<footer class="band" style="padding-block:20px"><div class="wrap">© 2026 Zabihullah Zabih</div></footer>
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=document.querySelector('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const items=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});items.forEach(el=>io.observe(el));setTimeout(()=>items.forEach(el=>el.classList.add('in')),4000)}else items.forEach(el=>el.classList.add('in'));
+const roles=['Data Scientist','Machine Learning Engineer','LLM and RAG Builder','Analytics Engineer'];
+const t=document.getElementById('typed');
+if(!reduce&&t){let r=0,c=roles[0].length,del=true;const tick=()=>{const w=roles[r];if(del){c--;if(c<=0){del=false;r=(r+1)%roles.length}}else{c++;if(c>=roles[r].length){del=true;t.textContent=roles[r];return setTimeout(tick,2200)}}t.textContent=roles[r].slice(0,Math.max(c,0));setTimeout(tick,del?40:75)};setTimeout(tick,2400)}
+const cv=document.getElementById('net');
+if(cv){const x=cv.getContext('2d');let W=0,H=0,P=[],dpr=1,mx=-1e3,my=-1e3,run=true;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(90,Math.max(36,W*H/16000)));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.8,h:Math.random()<.14}))};
+const draw=()=>{x.clearRect(0,0,W,H);const L=Math.min(150,W/6);for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<L){x.strokeStyle='rgba(58,214,255,'+(0.22*(1-d/L))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}const dm=Math.hypot(a.x-mx,a.y-my);if(dm<180){x.strokeStyle='rgba(255,214,10,'+(0.35*(1-dm/180))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}}
+for(const a of P){x.fillStyle=a.h?'#ffd60a':'rgba(190,235,255,.85)';x.beginPath();x.arc(a.x,a.y,a.h?a.r+1:a.r,0,7);x.fill()}};
+const step=()=>{if(!run)return;for(const a of P){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}draw();requestAnimationFrame(step)};
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-1e3});
+const vis=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run&&!reduce){run=true;step()}else if(!v)run=false});vis.observe(cv);
+size();if(reduce){run=false;draw()}else step()}
+}
+</script>
 </body>
 </html>
